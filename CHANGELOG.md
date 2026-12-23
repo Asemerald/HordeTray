@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+First stable release: HordeTray now runs against a real Horde server. No functional change since 0.9.0.
+
+First time here? Download `HordeTray-Setup.exe` below, or see the [README](https://github.com/Asemerald/HordeTray#get-started).
+
 ## 0.9.0
 
 First public release.

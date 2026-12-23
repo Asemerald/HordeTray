@@ -5,7 +5,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
-    <Version>0.9.0</Version>
+    <Version>1.0.0</Version>
     <Product>HordeTray</Product>
     <Description>Live Unreal Horde job status in the Windows notification area.</Description>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

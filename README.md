@@ -95,7 +95,7 @@ See [SECURITY.md](SECURITY.md) to report a problem.
 
 ## Compatibility
 
-Written against the job format of Horde in Unreal Engine 5.7, and tested with a simulated server. If it misbehaves with yours, please open an issue with the message shown in the panel.
+Written against the job format of Horde in Unreal Engine 5.7. It is used with a real Horde server, and its automated tests run against a simulated one. If it misbehaves with yours, please open an issue with the message shown in the panel.
 
 ## Development
 
