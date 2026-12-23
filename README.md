@@ -36,19 +36,21 @@ Windows 11 hides new icons at first: open the `^` menu next to the clock and dra
 
 ## Get started
 
-You need Windows 10 or 11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) to build it.
+1. Download **[HordeTray-Setup.exe](https://github.com/Asemerald/HordeTray/releases/latest/download/HordeTray-Setup.exe)** and run it. It installs for your account only, so it needs no administrator rights and no .NET.
+2. Choose **Open settings file** in the tray menu.
+3. Fill in `serverUrl` and `streams`, and save. Your jobs appear right away.
+
+For 64-bit Windows 10 and 11. To update, run the new installer. Uninstalling also removes your access token, and keeps `settings.json`.
+
+**Prefer no installer?** Each [release](https://github.com/Asemerald/HordeTray/releases/latest) also has a portable `HordeTray.exe`.
+
+**Just want a look?** Start the portable exe in demo mode. It needs no Horde server and no network:
 
 ```powershell
-dotnet publish src/HordeTray -o publish
+./HordeTray.exe --demo
 ```
 
-This creates `publish/HordeTray.exe`, a single portable file. The computer that runs it needs no .NET, no installer and no administrator rights.
-
-**Just want a look?** The demo needs no Horde server and no network:
-
-```powershell
-./publish/HordeTray.exe --demo
-```
+The files are not code-signed, so Windows SmartScreen may show a warning the first time. Every release has a `SHA256SUMS.txt` to compare with `Get-FileHash`.
 
 ## Settings
 
@@ -93,11 +95,14 @@ See [SECURITY.md](SECURITY.md) to report a problem.
 
 ## Compatibility
 
-Written against the job format of Horde in Unreal Engine 5.7, and tested with a simulated server.
+Written against the job format of Horde in Unreal Engine 5.7, and tested with a simulated server. If it misbehaves with yours, please open an issue with the message shown in the panel.
 
 ## Development
 
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Pushing a tag such as `v1.2.3` builds and publishes a release; changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ```powershell
+./installer/build-release.ps1            # build the installer and the portable exe (needs Inno Setup 6.6+)
 dotnet test                              # unit tests and tests over real local HTTP
 dotnet run --project tools/DocsRenderer  # regenerate the images of this page
 ```

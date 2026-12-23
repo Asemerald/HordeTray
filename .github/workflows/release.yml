@@ -1,0 +1,29 @@
+name: Release
+
+# Push a tag such as v1.2.3 to build that commit and publish it as a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet test tests/HordeTray.Tests -c Release
+      - run: ./installer/build-release.ps1 -Tag $env:GITHUB_REF_NAME
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME publish/HordeTray-Setup.exe publish/HordeTray.exe publish/SHA256SUMS.txt --verify-tag --title "HordeTray $env:GITHUB_REF_NAME" --notes-file publish/notes.md
