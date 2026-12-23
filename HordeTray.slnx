@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/HordeTray/HordeTray.csproj" />
+  <Project Path="tests/HordeTray.Tests/HordeTray.Tests.csproj" />
+  <Project Path="tools/DocsRenderer/DocsRenderer.csproj" />
+</Solution>
