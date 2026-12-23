@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Surface" Color="#FAFBFC" />
+  <SolidColorBrush x:Key="Edge" Color="#D5D9DF" />
+  <SolidColorBrush x:Key="Hover" Color="#ECEFF3" />
+  <SolidColorBrush x:Key="Text" Color="#1A1D21" />
+  <SolidColorBrush x:Key="Muted" Color="#5B6470" />
+  <SolidColorBrush x:Key="StepPending" Color="#D3D8DF" />
+  <SolidColorBrush x:Key="StepSkipped" Color="#D3D8DF" />
+  <SolidColorBrush x:Key="StepRunning" Color="#1668D6" />
+  <SolidColorBrush x:Key="StepSuccess" Color="#1F8A4C" />
+  <SolidColorBrush x:Key="StepWarnings" Color="#A86400" />
+  <SolidColorBrush x:Key="StepFailure" Color="#C9342C" />
+</ResourceDictionary>

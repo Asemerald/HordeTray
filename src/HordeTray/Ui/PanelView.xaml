@@ -1,0 +1,120 @@
+<UserControl x:Class="HordeTray.Ui.PanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:HordeTray.Ui"
+             Width="380" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
+  <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Edge}" BorderThickness="1" CornerRadius="10"
+          TextElement.FontFamily="{DynamicResource TextFont}" TextElement.Foreground="{DynamicResource Text}">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" Margin="18,14,10,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Text="{Binding Headline}" FontFamily="{DynamicResource DisplayFont}" FontSize="19" FontWeight="SemiBold"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="{Binding Connection}" FontSize="12" Margin="0,2,0,0" Foreground="{DynamicResource Muted}"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Button Grid.Column="1" x:Name="RefreshButton" Style="{DynamicResource FlatButton}" Width="34" Height="34" VerticalAlignment="Top"
+                ToolTip="Refresh now" AutomationProperties.Name="Refresh now">
+          <TextBlock Text="&#xE72C;" FontFamily="{DynamicResource IconFont}" FontSize="14" />
+        </Button>
+        <Button Grid.Column="2" x:Name="SettingsButton" Style="{DynamicResource FlatButton}" Width="34" Height="34" VerticalAlignment="Top"
+                ToolTip="Open settings file" AutomationProperties.Name="Open settings file">
+          <TextBlock Text="&#xE713;" FontFamily="{DynamicResource IconFont}" FontSize="14" />
+        </Button>
+      </Grid>
+
+      <Border DockPanel.Dock="Bottom" x:Name="ProblemBar" BorderBrush="{DynamicResource Edge}" BorderThickness="0,1,0,0" Padding="18,10">
+        <Border.Style>
+          <Style TargetType="Border">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Problem}" Value="">
+                <Setter Property="Visibility" Value="Collapsed" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Border.Style>
+        <TextBlock Text="{Binding Problem}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource StepWarnings}"
+                   AutomationProperties.LiveSetting="Polite" />
+      </Border>
+
+      <Grid Margin="8,0,8,8">
+        <TextBlock Text="{Binding EmptyText}" Margin="10,14,10,22" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Muted}">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Setter Property="Visibility" Value="Collapsed" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+                  <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+          <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Style="{DynamicResource FlatButton}" Padding="9,8,9,9" HorizontalContentAlignment="Stretch" Click="OnJobClick">
+                  <AutomationProperties.Name>
+                    <MultiBinding StringFormat="{}{0}, {1}, {2}">
+                      <Binding Path="Name" />
+                      <Binding Path="StatusText" />
+                      <Binding Path="Detail" />
+                    </MultiBinding>
+                  </AutomationProperties.Name>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="24" />
+                      <ColumnDefinition />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{Binding Glyph}" FontFamily="{DynamicResource IconFont}" FontSize="13" Margin="0,3,0,0">
+                      <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                          <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding Status}" Value="Running">
+                              <Setter Property="Foreground" Value="{DynamicResource StepRunning}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="Success">
+                              <Setter Property="Foreground" Value="{DynamicResource StepSuccess}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="Warnings">
+                              <Setter Property="Foreground" Value="{DynamicResource StepWarnings}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="Failure">
+                              <Setter Property="Foreground" Value="{DynamicResource StepFailure}" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding Duration}" FontSize="12" Margin="10,2,0,0" Foreground="{DynamicResource Muted}"
+                               Typography.NumeralAlignment="Tabular" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Detail}" FontSize="12" Margin="0,1,0,0"
+                               TextTrimming="CharacterEllipsis" />
+                    <ui:StepBar Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Steps="{Binding Steps}" Height="5" Margin="0,7,0,6" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Where}" FontSize="11.5"
+                               Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+  </Border>
+</UserControl>
